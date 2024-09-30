@@ -24,7 +24,7 @@ else
   CONFIG_EXTERNAL_KERNEL_TREE=$(shell \
           grep -q CONFIG_EXTERNAL_KERNEL_TREE="[^\/]*.\/" $(TOPDIR)/.config && \
           sed -n 's,CONFIG_EXTERNAL_KERNEL_TREE="\(.*\)",\1,p' $(TOPDIR)/.config || \
-          echo '$(TOPDIR)/qca/src/linux-$(LINUX_SRC_VERSION)')
+          echo '$(TOPDIR)/qca/src/linux-$(LINUX_SRC_VERSION)-rt')
 
   $(shell cp -fpR -u $(TOPDIR)/target/linux/feeds/files-$(LINUX_SRC_VERSION)/* '$(CONFIG_EXTERNAL_KERNEL_TREE)')
   #CONFIG_EXTERNAL_KERNEL_TREE=$(shell echo '$(TOPDIR)/qca/src/linux-$(LINUX_SRC_VERSION)')

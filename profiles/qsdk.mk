@@ -542,3 +542,56 @@ define Profile/QSDK_16M/Description
 endef
 
 $(eval $(call Profile,QSDK_16M))
+
+define Profile/QSDK_fsm
+	NAME:=Qualcomm Technologies, Inc SDK FSM Profile
+	PACKAGES:=$(STORAGE) openssl-util ethtool i2c-tools tcpdump \
+		pm-utils ip-full iputils-tracepath iputils-tracepath6 \
+		conntrack iperf sysstat file qrtr kmod-qca-nss-dp \
+		kmod-qca-nss-drv -kmod-qca-nss-gmac \
+		kmod-qca-nss-sfe kmod-qca-nss-ppe $(NSS_CRYPTO) qca-nss-fw-eip \
+		$(NSS_PPE) $(AQ_PHY) $(IPSEC) -openswan kmod-qca-nss-ecm-fsm \
+		$(HW_CRYPTO) \
+		$(FAILSAFE)
+
+endef
+
+define Profile/QSDK_fsm/Description
+	QSDK FSM package set configuration.
+	Enables essential open source packages
+endef
+
+$(eval $(call Profile,QSDK_fsm))
+
+define Profile/QSDK_fsmExt
+	NAME:=Qualcomm Technologies, Inc SDK FSM Ext Profile
+	PACKAGES:=$(STORAGE) openssl-util ethtool i2c-tools tcpdump \
+		pm-utils ip-full iputils-tracepath iputils-tracepath6 \
+		conntrack iperf sysstat file qrtr kmod-qca-nss-dp \
+		kmod-qca-nss-drv -kmod-qca-nss-gmac \
+		kmod-qca-nss-sfe kmod-qca-nss-ppe $(NSS_CRYPTO) qca-nss-fw-eip \
+		$(NSS_PPE) $(AQ_PHY) $(IPSEC) -openswan kmod-qca-nss-ecm-fsm \
+		$(HW_CRYPTO) \
+		$(FAILSAFE)
+
+endef
+
+define Profile/QSDK_fsmExt/Description
+	QSDK FSM Ext package set configuration.
+	Enables essential open source packages
+endef
+
+$(eval $(call Profile,QSDK_fsmExt))
+
+define Profile/QSDK_fsmUboot
+	NAME:=Qualcomm Technologies, Inc SDK FSM Uboot Profile
+	PACKAGES:=$(STORAGE)
+
+endef
+
+define Profile/QSDK_fsmUboot/Description
+	QSDK FSM u-boot package set configuration.
+	Enables essential open source packages
+endef
+
+$(eval $(call Profile,QSDK_fsmUboot))
