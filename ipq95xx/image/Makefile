@@ -34,7 +34,7 @@ endef
 
 include generic.mk
 
-FindDeviceTrees ?= $(notdir $(basename $(shell find $(DTS_DIR)/ -name $(1)*.dtb $(2) 2>/dev/null)))
+FindDeviceTrees ?= $(notdir $(basename $(shell find $(DTS_DIR)/ -name $(1).dtb $(2) 2>/dev/null)))
 
 define Image/Build/squashfs
 	$(call prepare_generic_squashfs,$(KDIR)/root.squashfs)
@@ -53,7 +53,7 @@ define Build/MkFITMulti
 endef
 
 define Build/MultiDTBFIT
-	$(call Build/MkFITMulti,qcom_alxx,$@,$(call FindDeviceTrees, ipq9574-), lzma, $(KERNEL_LOADADDR),$(KERNEL_LOADADDR))
+	$(call Build/MkFITMulti,qcom_alxx,$@,$(call FindDeviceTrees, ipq9574[db-]*al0[12]-c2), lzma, $(KERNEL_LOADADDR),$(KERNEL_LOADADDR))
 	mkdir -p $(BIN_DIR)/debug/modules
 	mkdir -p $(BIN_DIR)/dtbs
 	$(CP) $(STAGING_DIR_ROOT)/lib/modules/$(LINUX_VERSION)*/* $(BIN_DIR)/debug/modules/
