@@ -10,7 +10,8 @@ SUBTARGETS:=generic ipq95xx_32
 
 
 KERNELNAME:=Image dtbs
-LINUX_SRC_VERSION:=$(shell basename $(TOPDIR)/qca/src/linux-*.* | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
+# Hardcoded to pick kernel 6.1 path during compilation
+LINUX_SRC_VERSION:=$(shell basename $(TOPDIR)/qca/src/linux-6.1-rt | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
 
 ifeq ($(LINUX_SRC_VERSION),.)
   LINUX_SRC_VERSION:=$(subst _,.,$(subst CONFIG_LINUX_,,$(subst =y,,$(shell grep CONFIG_LINUX_[0-9]_[0-9] $(TOPDIR)/.config ))))

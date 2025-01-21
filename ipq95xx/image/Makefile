@@ -7,7 +7,7 @@ define Device/Default
 	KERNEL_DEPENDS = $$(wildcard $(DTS_DIR)/$$(DEVICE_DTS).dts)
 	KERNEL_LOADADDR := $(if $(CONFIG_LINUX_6_1)$(CONFIG_LINUX_6_6), $(if $(CONFIG_TARGET_ipq95xx_generic),0x40000000,0x40008000),$(if $(CONFIG_TARGET_ipq95xx_generic),0x42080000,0x42008000))
 	DEVICE_DTS = $$(SOC)-$(lastword $(subst _, ,$(1)))
-	DEVICE_DTS_CONFIG := config@1
+	DEVICE_DTS_CONFIG := config-1
 	IMAGES := sysupgrade.bin
 	IMAGE/sysupgrade.bin = sysupgrade-tar | append-metadata
 	IMAGE/sysupgrade.bin/squashfs :=
@@ -34,7 +34,7 @@ endef
 
 include generic.mk
 
-FindDeviceTrees ?= $(notdir $(basename $(shell find $(DTS_DIR)/ -name $(1).dtb $(2) 2>/dev/null)))
+FindDeviceTrees ?= $(notdir $(basename $(shell find $(DTS_DIR)/ -name $(1)*.dtb $(2) 2>/dev/null)))
 
 define Image/Build/squashfs
 	$(call prepare_generic_squashfs,$(KDIR)/root.squashfs)
@@ -53,7 +53,7 @@ define Build/MkFITMulti
 endef
 
 define Build/MultiDTBFIT
-	$(call Build/MkFITMulti,qcom_alxx,$@,$(call FindDeviceTrees, ipq9574[db-]*al0[12]-c2), lzma, $(KERNEL_LOADADDR),$(KERNEL_LOADADDR))
+	$(call Build/MkFITMulti,qcom_alxx,$@,$(call FindDeviceTrees, ipq9574-), lzma, $(KERNEL_LOADADDR),$(KERNEL_LOADADDR))
 	mkdir -p $(BIN_DIR)/debug/modules
 	mkdir -p $(BIN_DIR)/dtbs
 	$(CP) $(STAGING_DIR_ROOT)/lib/modules/$(LINUX_VERSION)*/* $(BIN_DIR)/debug/modules/
